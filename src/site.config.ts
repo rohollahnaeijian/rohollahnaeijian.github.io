@@ -32,7 +32,7 @@ export const site = {
     // `mono` logos are single-colour and are drawn white in dark mode.
     { name: "ETH Zürich", logo: "/images/logos/eth-zurich.svg", height: 30, mono: true, href: "https://ethz.ch/" },
     { name: "Chair of Space Geodesy, ETH Zürich", logo: "/images/logos/space-geodesy-chair.png", height: 56, mono: false, href: "https://space.igp.ethz.ch/" },
-    { name: "Politecnico di Milano", logo: "/images/logos/polimi.svg", height: 40, mono: true, href: "https://www.polimi.it/" },
+    { name: "Politecnico di Milano", logo: "/images/logos/polimi-seal.png", height: 62, mono: true, href: "https://www.polimi.it/" },
   ],
 
   // Boarding-pass panel in the hero; set to null to hide it.
