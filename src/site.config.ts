@@ -35,12 +35,13 @@ export const site = {
     { name: "Politecnico di Milano", logo: "/images/logos/polimi.svg", height: 40, mono: true, href: "https://www.polimi.it/" },
   ],
 
-  // Signpost on the right of the hero; set to null to hide it.
+  // Boarding-pass panel in the hero; set to null to hide it.
   availability: {
+    destination: "PhD position",
+    origin: "ETH · PoliMi",
     from: "April 2027",
-    lookingFor: "Open to PhD positions in",
-    areas: ["Space geodesy & GNSS", "Deep learning for Earth science", "Earth observation", "Geospatial AI"],
-  } as { from: string; lookingFor: string; areas: string[] } | null,
+    areas: ["Space geodesy & GNSS", "Deep learning", "Earth observation", "Geospatial AI"],
+  } as { destination: string; origin: string; from: string; areas: string[] } | null,
 
   highlight: {
     label: "Upcoming talk",

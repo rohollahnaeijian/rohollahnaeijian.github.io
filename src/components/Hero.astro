@@ -1,6 +1,6 @@
 ---
 import NetworkBackground from "./NetworkBackground.astro";
-import Signpost from "./Signpost.astro";
+import Availability from "./Availability.astro";
 import { site } from "../site.config";
 import { withBase } from "../lib/url";
 
@@ -51,7 +51,7 @@ const links = site.links.filter((l) => l.href);
     </ul>
   </div>
 
-  <Signpost />
+  <Availability />
 </header>
 
 <style>
