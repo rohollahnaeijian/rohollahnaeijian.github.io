@@ -1,0 +1,73 @@
+---
+import { site } from "../site.config";
+
+const a = site.availability;
+---
+
+{
+  a && (
+    <aside class="signpost" aria-label={`Available from ${a.from}. ${a.lookingFor}: ${a.areas.join(", ")}.`}>
+      <div class="sign">
+        <div class="top">
+          <div class="label"><span class="dot" aria-hidden="true" />Available from</div>
+          <div class="when">{a.from}</div>
+        </div>
+        <div class="band">
+          <div class="label">{a.lookingFor}</div>
+          <ul>{a.areas.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="pole" aria-hidden="true" />
+    </aside>
+  )
+}
+
+<style>
+  /* Wide screens: pinned to the right of the centred hero. Narrow: in flow under the links. */
+  .signpost {
+    position: absolute; z-index: 2; right: max(24px, calc(50% - 640px)); top: 50%;
+    width: 300px; text-align: left; transform-origin: 50% 100%;
+    animation: pop .7s cubic-bezier(.2, 1.4, .4, 1) .35s both;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-40%) translateY(-28px) rotate(-4deg) scale(.92); }
+    to { opacity: 1; transform: translateY(-50%); }
+  }
+
+  .sign { position: relative; box-shadow: 0 18px 40px rgb(20 30 45 / 22%), 0 2px 6px rgb(20 30 45 / 12%); }
+  .top { background: var(--card); padding: 14px 18px 12px; border-radius: 6px 6px 0 0; }
+  .label { font: 600 11.5px var(--mono); letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0;
+    background: #2fa865; box-shadow: 0 0 0 3px rgb(47 168 101 / 25%);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink { 50% { box-shadow: 0 0 0 6px rgb(47 168 101 / 0%); } }
+  .when { font: 800 31px/1.15 var(--mono); letter-spacing: -1px; color: var(--ink); margin-top: 4px; }
+
+  .band { position: relative; background: var(--mark); color: #2f343b; padding: 13px 18px 15px; border-radius: 0 0 6px 6px; }
+  .band .label { color: #5b4a12; }
+  .band ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .band li { font: 600 16px/1.55 var(--sans); }
+  /* Arrow tip: the sign points onward. */
+  .band::after {
+    content: ""; position: absolute; right: -26px; top: 50%; transform: translateY(-50%);
+    border-style: solid; border-width: 26px 0 26px 26px; border-color: transparent transparent transparent var(--accent);
+  }
+
+  .pole {
+    width: 10px; height: 150px; margin: 0 auto; border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, #8d949c, #d9dde1 45%, #8d949c);
+  }
+
+  @media (max-width: 1379px) {
+    .signpost { position: relative; right: auto; top: auto; margin: 40px auto 0; animation-name: pop-flow; }
+    .pole { height: 40px; }
+    @keyframes pop-flow {
+      from { opacity: 0; transform: translateY(-20px) rotate(-3deg) scale(.94); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 380px) { .signpost { width: 260px; } .when { font-size: 27px; } }
+  @media (prefers-reduced-motion: reduce) { .signpost, .dot { animation: none; } }
+</style>

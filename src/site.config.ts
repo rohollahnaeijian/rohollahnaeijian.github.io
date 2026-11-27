@@ -35,6 +35,13 @@ export const site = {
     { name: "Politecnico di Milano", logo: "/images/logos/polimi.svg", height: 40, mono: true, href: "https://www.polimi.it/" },
   ],
 
+  // Signpost on the right of the hero; set to null to hide it.
+  availability: {
+    from: "April 2027",
+    lookingFor: "Open to PhD positions in",
+    areas: ["Space geodesy & GNSS", "Deep learning for Earth science", "Earth observation", "Geospatial AI"],
+  } as { from: string; lookingFor: string; areas: string[] } | null,
+
   highlight: {
     label: "Upcoming talk",
     title: "Swiss Geoscience Meeting 2026",
